@@ -1,0 +1,10 @@
+ZENITH SAAS STARTUP GLOBAL | PAYMENT WEBHOOK INTEGRATION
+Job ID: 0bamD7kYbtBsGd27yN2q
+Compensation: INR 707 | Deadline: 07-12-2026 | Duration: 1 business day
+Objective: implement a secure Stripe checkout completion webhook and forward structured JSON to the local internal logging endpoint.
+1. Review INPUT_FILES/SETUP.txt, PAYLOAD_CONTRACT.txt, TEST_CASES.txt and the four JSON fixtures. Start logger.py and webhook.py in starter/; check health. Keep logger and fixture sender as supplied.
+2. Complete webhook.py: validate Stripe-compatible signatures on raw bytes using the environment secret, reject invalid/stale signatures and malformed JSON, and enforce a bounded request body. Use modular commented functions.
+3. Filter paid checkout completions, map the seven required fields, and POST to the environment-configured logging URL with a timeout. Handle errors without exposing sensitive data. Do not hardcode credentials.
+4. Run all nine cases in TEST_CASES.txt using the signed local event sender. Confirm successful forwarding in received.jsonl and check negative cases produce no additional log entries. Record actual outcomes.
+5. Send the actual mapped JSON to the logger with Postman, verify HTTP 200 and export your collection. Write a short technical summary covering setup, mapping, signature checks and observed test results.
+6. Commit your completed source, fixtures, instructions and safe configuration guidance to a GitHub repository. Share with the authorized reviewer. Submit one Google Drive folder using SUBMISSION_CHECKLIST.txt. Do not commit secrets or actual payment/customer data.

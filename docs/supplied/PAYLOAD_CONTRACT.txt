@@ -1,0 +1,12 @@
+Zenith SaaS | Internal payment logging contract
+POST http://127.0.0.1:8001/internal/payment-log
+Content-Type: application/json
+Exactly seven fields (derive from the incoming event):
+event_id = event.id (string)
+session_id = event.data.object.id (string)
+amount_total = event.data.object.amount_total (integer, minor currency units; do not divide by 100)
+currency = event.data.object.currency (lowercase three-letter code)
+payment_status = event.data.object.payment_status (must equal paid)
+customer_email = event.data.object.customer_details.email (nonempty string)
+plan = event.data.object.metadata.plan (nonempty string)
+Only checkout.session.completed with paid status is forwarded. Other event types or unpaid sessions are acknowledged with 200 and no forwarding. Missing required fields on paid completion: 400, no forwarding. Logger accepts valid JSON with HTTP 200; invalid schema returns 400. Do not send API secrets, card data or the entire event. Local fixture email uses example.com; do not substitute real customer data.

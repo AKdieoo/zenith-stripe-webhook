@@ -1,0 +1,69 @@
+{
+  "info": {
+    "_postman_id": "6f1d2c52-3a7e-4b8e-9d57-5a0e8c1b7a10",
+    "name": "Zenith Payment Log",
+    "description": "Successful POST of the seven-field payment payload to the internal logging endpoint. Start the logger first: python starter\\logger.py (port 8001). Expected: HTTP 200 {\"accepted\": true, \"event_id\": \"evt_zenith_001\"}. Each run appends one line to starter\\received.jsonl.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "POST payment log (success)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP status is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Logger accepted the payload', function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json.accepted).to.eql(true);",
+              "    pm.expect(json.event_id).to.eql('evt_zenith_001');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"event_id\": \"evt_zenith_001\",\n  \"session_id\": \"cs_test_zenith_001\",\n  \"amount_total\": 4900,\n  \"currency\": \"usd\",\n  \"payment_status\": \"paid\",\n  \"customer_email\": \"billing@example.com\",\n  \"plan\": \"starter_monthly\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{logger_base_url}}/internal/payment-log",
+          "host": [
+            "{{logger_base_url}}"
+          ],
+          "path": [
+            "internal",
+            "payment-log"
+          ]
+        },
+        "description": "Seven fields exactly as in the payload contract; amount_total is an integer in minor units (4900), currency is lowercase."
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "logger_base_url",
+      "value": "http://127.0.0.1:8001",
+      "type": "string"
+    }
+  ]
+}

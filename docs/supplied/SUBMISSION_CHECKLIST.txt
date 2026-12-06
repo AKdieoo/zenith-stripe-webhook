@@ -1,0 +1,5 @@
+Submit one Google Drive folder with reviewer-specific Viewer access containing:
+[ ] Payment_Log.postman_collection.json (exported Postman v2.1 collection, successful POST request)
+[ ] Technical_Summary.pdf or Technical_Summary.md (field mapping, security, setup and nine actual test outcomes; include observed POST status)
+[ ] COMPLETION_NOTE.txt (GitHub repository URL, concise completion status and any unresolved test failures)
+Ensure the GitHub repository contains the completed webhook script, logger, fixture sender, fixtures, setup instructions and .gitignore; grant the reviewer access if private. Do not include secrets or live credentials. Submit the single Drive folder link through SkillNexa.

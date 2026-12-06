@@ -1,0 +1,11 @@
+Run against the completed handler, using send_fixture.py. Record observed HTTP status and logger line-count change for each case. Start with a fresh log (archive previous local logs if needed).
+01 checkout_completed.json, valid signature: 200, one new log line matching all seven fields.
+02 checkout_completed.json, invalid signature: 400, no new log line.
+03 checkout_completed.json, stale signature: 400, no new log line.
+04 checkout_completed.json, missing signature: 400, no new log line.
+05 malformed.json, valid signature: 400, no new log line.
+06 ignored_event.json, valid signature: 200, no new log line.
+07 checkout_unpaid.json, valid signature: 200, no new log line.
+08 Stop logger, send checkout_completed.json valid: 502 or 503, no false success; restart logger.
+09 Copy the paid fixture locally and remove amount_total; valid signature: 400, no new log line.
+Use actual observed results in technical summary, never prefill a pass. Verify raw-body signature before JSON parsing; constant-time comparison; reject missing/invalid/stale timestamps (absolute clock difference <=300 seconds); accept any matching v1 signature if multiple are supplied. Reject malformed headers safely. Keep raw bodies and signing secrets out of logs.

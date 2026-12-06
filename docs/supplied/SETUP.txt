@@ -1,0 +1,9 @@
+Requirements: Python 3.10+ (standard library only), Git, a GitHub account and Postman for final submission. No Stripe account is required for local verification.
+Open two terminals in INPUT_FILES/starter. In both, set the same local signing secret of your own choice (do not use a live Stripe key). Bash: export STRIPE_WEBHOOK_SECRET="$(python -c 'import secrets; print(secrets.token_hex(32))')" in one terminal, then set the same value in the other terminal. PowerShell: $env:STRIPE_WEBHOOK_SECRET = (python -c "import secrets; print(secrets.token_hex(32))") and set the same value in the other terminal. Do not commit the value.
+In the webhook terminal also set LOG_ENDPOINT to http://127.0.0.1:8001/internal/payment-log (Bash export LOG_ENDPOINT=... or PowerShell $env:LOG_ENDPOINT='...').
+Terminal 1: python logger.py
+Terminal 2: python webhook.py
+Terminal 3 (set the same STRIPE_WEBHOOK_SECRET): python send_fixture.py ../fixtures/checkout_completed.json --mode valid
+The starter returns 501 until you implement the handler. Health endpoints are /health on ports 8000 and 8001. The logger writes received.jsonl beside logger.py. Use different --mode values from TEST_CASES.txt.
+Postman: create a POST request to the internal payment-log URL, with JSON content type and the actual mapped object from your successful handler run. Send it, verify 200, export collection v2.1 as Payment_Log.postman_collection.json. Save observed response in the collection as an example, if possible, and record status in summary. No secrets in exports.
+If you already have authorized Stripe test-mode access, optionally use Stripe CLI (stripe login; stripe listen --events checkout.session.completed --forward-to localhost:8000/webhook), setting the listener's signing secret in your handler environment. Local fixtures are the required reproducible path; CLI testing is optional, never use live mode or make actual charges.

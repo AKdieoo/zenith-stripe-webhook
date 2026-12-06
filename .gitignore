@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Secrets - never commit
+.env
+.secret
+
+# Runtime output
+received.jsonl
+*.log

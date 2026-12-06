@@ -1,0 +1,110 @@
+{
+  "meta": {
+    "run_at_utc": "2026-12-06 11:42:17",
+    "python": "3.13.3",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "passed": 9,
+    "total": 9
+  },
+  "cases": [
+    {
+      "case": "01",
+      "description": "paid fixture, valid signature",
+      "expected_status": "200",
+      "expected_new_log_lines": 1,
+      "observed_status": 200,
+      "observed_response": "{\"status\": \"forwarded\"}",
+      "observed_new_log_lines": 1,
+      "result": "PASS",
+      "detail": "new log line matches all seven fields"
+    },
+    {
+      "case": "02",
+      "description": "paid fixture, invalid signature",
+      "expected_status": "400",
+      "expected_new_log_lines": 0,
+      "observed_status": 400,
+      "observed_response": "{\"error\": \"invalid signature\"}",
+      "observed_new_log_lines": 0,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "case": "03",
+      "description": "paid fixture, stale signature",
+      "expected_status": "400",
+      "expected_new_log_lines": 0,
+      "observed_status": 400,
+      "observed_response": "{\"error\": \"invalid signature\"}",
+      "observed_new_log_lines": 0,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "case": "04",
+      "description": "paid fixture, missing signature",
+      "expected_status": "400",
+      "expected_new_log_lines": 0,
+      "observed_status": 400,
+      "observed_response": "{\"error\": \"invalid signature\"}",
+      "observed_new_log_lines": 0,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "case": "05",
+      "description": "malformed.json, valid signature",
+      "expected_status": "400",
+      "expected_new_log_lines": 0,
+      "observed_status": 400,
+      "observed_response": "{\"error\": \"malformed JSON\"}",
+      "observed_new_log_lines": 0,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "case": "06",
+      "description": "ignored_event.json, valid signature",
+      "expected_status": "200",
+      "expected_new_log_lines": 0,
+      "observed_status": 200,
+      "observed_response": "{\"status\": \"ignored\"}",
+      "observed_new_log_lines": 0,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "case": "07",
+      "description": "checkout_unpaid.json, valid signature",
+      "expected_status": "200",
+      "expected_new_log_lines": 0,
+      "observed_status": 200,
+      "observed_response": "{\"status\": \"ignored\"}",
+      "observed_new_log_lines": 0,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "case": "08",
+      "description": "logger stopped, paid fixture, valid signature",
+      "expected_status": "502/503",
+      "expected_new_log_lines": 0,
+      "observed_status": 503,
+      "observed_response": "{\"error\": \"logging endpoint unavailable\"}",
+      "observed_new_log_lines": 0,
+      "result": "PASS",
+      "detail": "logger stopped for this case; logger restarted and healthy"
+    },
+    {
+      "case": "09",
+      "description": "paid fixture without amount_total, valid signature",
+      "expected_status": "400",
+      "expected_new_log_lines": 0,
+      "observed_status": 400,
+      "observed_response": "{\"error\": \"missing or invalid field: amount_total\"}",
+      "observed_new_log_lines": 0,
+      "result": "PASS",
+      "detail": ""
+    }
+  ]
+}
